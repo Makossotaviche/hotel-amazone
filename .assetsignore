@@ -1,0 +1,14 @@
+# Fichiers du projet à ne pas publier sur le site
+.git
+.gitignore
+.assetsignore
+.nojekyll
+.wrangler
+.vscode
+node_modules
+wrangler.jsonc
+README.md
+outils
+*.zip
+.env*
+.dev.vars*

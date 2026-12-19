@@ -1,0 +1,32 @@
+/* Hôtel Amazone Bénin — animations (légères) */
+/* Le contenu reste visible sans JavaScript : la classe .js est ajoutée par main.js */
+.js .apparait { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; transition-delay: var(--retard, 0s); }
+.js .apparait.visible { opacity: 1; transform: none; }
+
+.hero > img { animation: zoom-lent 24s ease-in-out infinite alternate; transform-origin: 60% 50%; }
+@keyframes zoom-lent { to { transform: scale(1.08); } }
+
+.hero-contenu > * { animation: monte .9s ease both; }
+.hero-contenu > :nth-child(2) { animation-delay: .12s; }
+.hero-contenu > :nth-child(3) { animation-delay: .24s; }
+.hero-contenu > :nth-child(4) { animation-delay: .36s; }
+.hero-contenu > :nth-child(5) { animation-delay: .48s; }
+@keyframes monte { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+.carte-chambre { transition: transform .3s, box-shadow .3s; }
+.carte-chambre:hover { transform: translateY(-6px); box-shadow: var(--ombre); }
+.carte-chambre img, .chambre-photo img, .service-vedette img { transition: transform .6s; }
+.carte-chambre:hover img { transform: scale(1.05); }
+.carte-chambre figure { overflow: hidden; }
+
+.wa-flottant { animation: pulse 2.8s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(30, 158, 87, .55), 0 8px 22px rgba(0, 0, 0, .28); } 70% { box-shadow: 0 0 0 16px rgba(30, 158, 87, 0), 0 8px 22px rgba(0, 0, 0, .28); } 100% { box-shadow: 0 0 0 0 rgba(30, 158, 87, 0), 0 8px 22px rgba(0, 0, 0, .28); } }
+
+.visionneuse[open] img { animation: fondu .35s ease; }
+@keyframes fondu { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .apparait { opacity: 1; transform: none; }
+}
